@@ -4,6 +4,7 @@ namespace Caesarali\LivewireFileUpload;
 
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Arr;
+use Illuminate\View\ComponentAttributeBag;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -63,6 +64,11 @@ class FileUpload extends Component
         ];
     }
 
+    protected function validationAttributes(): array
+    {
+        return ['file.*' => __('uploaded file')];
+    }
+
     public function validateUploadedFile(): bool
     {
         $this->validate();
@@ -88,6 +94,14 @@ class FileUpload extends Component
 
     public function render(): View
     {
-        return view('livewire-file-upload::file-upload');
+        $acceptedFileTypes = array_values(array_filter(array_map('trim', explode(',', $this->mimetypes ?? ''))));
+        $filePondAttributes = $acceptedFileTypes === [] ? [] : [
+            'accepted-file-types' => $acceptedFileTypes,
+            'allow-file-type-validation' => false,
+        ];
+
+        return view('livewire-file-upload::file-upload', [
+            'filePondAttributes' => new ComponentAttributeBag($filePondAttributes),
+        ]);
     }
 }

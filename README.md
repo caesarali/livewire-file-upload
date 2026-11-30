@@ -145,6 +145,16 @@ public function rules(): array
 
 Access it with `$request->file('avatar')`.
 
+### Browser file picker
+
+The component uses `mimetypes` for the browser file picker's `accept` hint and for server-side upload validation. Pass a comma-separated list of MIME types.
+
+```blade
+<livewire:file-upload name="document" mimetypes="application/pdf" />
+```
+
+Laravel checks the file's MIME type after the temporary upload. Keep final validation in your Form Request or controller.
+
 ## Component properties
 
 | Property | Default | Description |
@@ -154,7 +164,7 @@ Access it with `$request->file('avatar')`.
 | `required` | `false` | Marks the FilePond input as required. |
 | `disabled` | `false` | Disables the FilePond input. |
 | `max-files` | `null` | Maximum number of files for a multiple upload. |
-| `mimetypes` | `null` | Comma-separated MIME types accepted by validation. |
+| `mimetypes` | `null` | Comma-separated MIME types for the browser file picker and server-side validation. |
 | `validation-rules` | `[]` | Additional Laravel rules applied to each uploaded file. |
 | `max-files-message` | Package default | Custom message when `max-files` is exceeded. |
 

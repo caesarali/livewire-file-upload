@@ -1,8 +1,14 @@
 <div
     x-data
+    x-init="$el.addEventListener('FilePond:init', ({ detail: { pond } }) => {
+        pond.setOptions({
+            labelFileProcessingError: () => $wire.$errors.first() || @js(__('livewire-filepond::filepond.labelFileProcessingError')),
+        })
+    })"
     x-on:formdata.capture.window="$event.formData.delete(@js('filepond-'.$this->getId()))"
 >
     <x-filepond::upload
+        :attributes="$filePondAttributes"
         wire:model="file"
         name="filepond-{{ $this->getId() }}"
         :multiple="$multiple"
